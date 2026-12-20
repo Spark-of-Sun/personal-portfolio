@@ -143,7 +143,7 @@ Add a project by copying an entry and giving it a new `id`; remove one by deleti
 
 ### Education & training — `src/content/experience.ts`
 
-`timeline` groups (`Education`, `Training`), one column each on desktop. Items: `{ title, organization, location, period, badge?, bullets? }`. Add work experience as a new group, e.g. `{ name: 'Experience', icon: 'server', items: [...] }`.
+`timeline` groups (`Education`, `Training`), one column each on desktop. Items: `{ title, organization, location, period?, badge?, bullets? }`; leave out `period` to show no date. Add work experience as a new group, e.g. `{ name: 'Experience', icon: 'server', items: [...] }`.
 
 ### Page headers, section headings and SEO — `src/content/pages.ts`
 

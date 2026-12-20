@@ -101,7 +101,8 @@ export interface TimelineItem {
   title: string;
   organization: string;
   location: string;
-  period: string;
+  /** Optional. Omit to show no date for this entry. */
+  period?: string;
   /** Short badge such as a grade. Optional. */
   badge?: string;
   bullets?: string[];

@@ -27,8 +27,8 @@ export function Education() {
                     className="absolute -left-[5px] top-1.5 size-[9px] rounded-full border-2 border-page bg-ink-400"
                     aria-hidden="true"
                   />
-                  <p className="font-mono text-xs text-ink-500">{item.period}</p>
-                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                  {item.period && <p className="mb-2 font-mono text-xs text-ink-500">{item.period}</p>}
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                     <h4 className="text-lg font-semibold leading-snug tracking-tight text-ink-950">{item.title}</h4>
                     {item.badge && (
                       <span className="rounded-md border border-ink-200 bg-surface px-2 py-0.5 font-mono text-xs text-ink-800">
