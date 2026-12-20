@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
-import { siteContent } from '@/content/site';
+import { metadata } from '@/content';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = siteContent.metadata.siteUrl.replace(/\/?$/, '');
+  const baseUrl = metadata.siteUrl.replace(/\/?$/, '');
   return {
     rules: {
       userAgent: '*',

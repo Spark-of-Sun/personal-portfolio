@@ -1,126 +1,104 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Inter, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
-import { Navbar } from '@/components/Navbar';
-import { Footer } from '@/components/Footer';
-import { siteContent } from '@/content/site';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { about, metadata as site, profile, projects, socials } from '@/content';
 
-const inter = Inter({
+/* Fonts (self-hosted at build time by next/font). Same families as onekami.site. */
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const serif = Source_Serif_4({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-serif',
   display: 'swap',
+  style: ['normal', 'italic'],
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteContent.metadata.siteUrl),
-  title: siteContent.metadata.title,
-  description: siteContent.metadata.description,
-  alternates: {
-    canonical: siteContent.metadata.canonical,
-  },
-  authors: [{ name: siteContent.owner.name, url: siteContent.metadata.siteUrl }],
-  creator: siteContent.owner.name,
+  metadataBase: new URL(site.siteUrl),
+  title: { default: site.title, template: `%s | ${profile.name}` },
+  description: site.description,
+  keywords: site.keywords,
+  alternates: { canonical: '/' },
+  authors: [{ name: profile.name, url: site.siteUrl }],
+  creator: profile.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteContent.metadata.siteUrl,
-    title: siteContent.metadata.title,
-    description: siteContent.metadata.description,
-    siteName: `${siteContent.owner.name} Portfolio`,
-    images: [
-      {
-        url: siteContent.metadata.ogImage,
-        width: 1200,
-        height: 630,
-        alt: `${siteContent.owner.name} - AI/ML Engineer`,
-      },
-    ],
+    url: site.siteUrl,
+    title: { default: site.title, template: `%s | ${profile.name}` },
+    description: site.description,
+    siteName: profile.name,
+    images: [{ url: site.ogImage, width: 1200, height: 630, alt: `${profile.name}, ${profile.headline}` }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteContent.metadata.title,
-    description: siteContent.metadata.description,
-    images: [siteContent.metadata.ogImage],
+    title: { default: site.title, template: `%s | ${profile.name}` },
+    description: site.description,
+    images: [site.ogImage],
   },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: '/icon.svg',
+    apple: '/apple-icon.png',
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0b0a' },
+  ],
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: siteContent.owner.name,
-  jobTitle: 'AI/ML Engineer',
-  description: siteContent.metadata.description,
-  url: siteContent.metadata.siteUrl,
-  sameAs: [siteContent.owner.github],
-  email: siteContent.owner.email,
+  name: profile.name,
+  jobTitle: 'Full-Stack AI/ML Engineer',
+  description: site.description,
+  url: site.siteUrl,
+  email: `mailto:${profile.email}`,
+  ...(profile.phone ? { telephone: profile.phone.replace(/\s+/g, '') } : {}),
+  sameAs: socials.filter((s) => s.href.startsWith('http')).map((s) => s.href),
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Bengaluru',
     addressRegion: 'Karnataka',
-    addressCountry: 'India',
+    addressCountry: 'IN',
   },
-  knowsLanguage: siteContent.owner.languages,
-  knowsAbout: [
-    'LLMs',
-    'Retrieval-Augmented Generation (RAG)',
-    'AI Agents',
-    'Natural Language Processing (NLP)',
-    'Prompt Engineering',
-    'Token Optimization',
-    'Python',
-    'FastAPI',
-  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'AMC Engineering College' },
+  knowsLanguage: profile.languages,
+  knowsAbout: ['LLMs', 'Retrieval-Augmented Generation', 'AI Agents', 'FastAPI', 'Python', ...about.learning],
+  owns: projects
+    .filter((p) => p.liveUrl)
+    .map((p) => ({ '@type': 'SoftwareApplication', name: p.name, url: p.liveUrl, description: p.summary })),
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+/* Sets the theme class before first paint: saved choice, else system preference. */
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})();`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
-        {/* Anti-flash theme script */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})();`,
-          }}
-        />
-        {/* Structured Data (JSON-LD) */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col bg-stone-50 text-zinc-900 dark:bg-[#090d16] dark:text-zinc-100 selection:bg-amber-500/20 selection:text-amber-700 dark:selection:text-amber-300 transition-colors duration-200`}
-      >
+      <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-amber-500 text-zinc-950 font-medium rounded-md shadow-lg outline-none ring-2 ring-amber-600"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
         >
-          Skip to main content
+          Skip to content
         </a>
-
         <Navbar />
-
         <main id="main-content" className="flex-1">
           {children}
         </main>
-
         <Footer />
       </body>
     </html>

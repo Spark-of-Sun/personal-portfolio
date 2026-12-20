@@ -2,14 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme tokens (RGB channels so Tailwind opacity modifiers work, e.g. bg-page/90).
+ * Light theme on :root, dark theme on .dark. Values follow onekami.site.
+ */
 :root {
-  --background: #fdfdfd;
-  --foreground: #18181b;
+  color-scheme: light;
+  --page: 251 250 247;
+  --page-muted: 244 241 235;
+  --surface: 255 255 255;
+  --surface-hover: 246 244 239;
+  --raised: 255 255 255;
+  --inverse: 26 24 22;
+  --inverse-hover: 58 54 49;
+  --on-inverse: 255 255 255;
+  --band: 18 17 15;
+  --on-band: 251 250 247;
+  --on-band-muted: 198 192 181;
+  --on-band-subtle: 148 141 130;
+  --on-band-accent: 240 143 134;
+  --brush: 170 28 26;
+
+  --ink-50: 247 245 240;
+  --ink-100: 239 236 230;
+  --ink-200: 224 220 211;
+  --ink-300: 198 192 181;
+  --ink-400: 122 115 104;
+  --ink-500: 98 92 83;
+  --ink-600: 77 72 66;
+  --ink-700: 58 54 49;
+  --ink-800: 40 37 33;
+  --ink-900: 26 24 22;
+  --ink-950: 15 14 12;
+
+  --brand-50: 250 240 238;
+  --brand-100: 244 222 218;
+  --brand-200: 232 189 182;
+  --brand-500: 170 28 26;
+  --brand-600: 161 27 25;
+  --brand-700: 142 23 20;
+
+  --ok-bg: 236 253 245;
+  --ok-fg: 0 121 86;
+
+  --highlight: 253 224 132 / 0.8;
+  --on-highlight: 15 14 12;
+
+  --grid-line: rgb(26 24 22 / 0.06);
 }
 
 .dark {
-  --background: #090d16;
-  --foreground: #f4f4f5;
+  color-scheme: dark;
+  --page: 12 11 10;
+  --page-muted: 18 17 15;
+  --surface: 23 21 19;
+  --surface-hover: 33 31 28;
+  --raised: 31 29 26;
+  --inverse: 241 238 232;
+  --inverse-hover: 224 220 211;
+  --on-inverse: 15 14 12;
+  --band: 22 20 18;
+  --brush: 229 84 74;
+
+  --ink-50: 14 13 12;
+  --ink-100: 26 24 22;
+  --ink-200: 42 39 36;
+  --ink-300: 61 57 53;
+  --ink-400: 140 133 122;
+  --ink-500: 163 156 145;
+  --ink-600: 186 180 170;
+  --ink-700: 209 204 195;
+  --ink-800: 230 226 219;
+  --ink-900: 241 238 232;
+  --ink-950: 251 250 247;
+
+  --brand-50: 34 17 16;
+  --brand-100: 46 21 19;
+  --brand-200: 74 28 24;
+  --brand-500: 229 84 74;
+  --brand-600: 184 33 30;
+  --brand-700: 245 154 144;
+
+  --ok-bg: 13 36 30;
+  --ok-fg: 110 231 183;
+
+  --highlight: 250 204 21 / 0.24;
+  --on-highlight: 255 246 209;
+
+  --grid-line: rgb(255 255 255 / 0.05);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -18,30 +98,67 @@
   }
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    @apply bg-page text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  .display {
+    @apply font-serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: rgb(var(--highlight));
+    color: rgb(var(--on-highlight));
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
-/* Custom scrollbar */
+@layer components {
+  /* 64px hairline grid used behind the hero, as on onekami.site */
+  .site-grid {
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-position: -1px -1px;
+    background-size: 64px 64px;
+  }
+}
+
+@layer utilities {
+  /* Staggered entrance for above-the-fold content: add `rise d-1` … `rise d-5`. */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .d-1 { --d: 90ms; }
+  .d-2 { --d: 180ms; }
+  .d-3 { --d: 270ms; }
+  .d-4 { --d: 360ms; }
+  .d-5 { --d: 450ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation: none;
+    }
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.25);
+  background: rgb(var(--ink-300));
   border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(150, 150, 150, 0.4);
 }

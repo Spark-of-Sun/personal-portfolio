@@ -1,14 +1,17 @@
 import { MetadataRoute } from 'next';
-import { siteContent } from '@/content/site';
+import { metadata, pages } from '@/content';
 
+/** Home plus every page in `pages` (src/content/pages.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteContent.metadata.siteUrl.replace(/\/?$/, '');
+  const baseUrl = metadata.siteUrl.replace(/\/?$/, '');
+  const now = new Date();
   return [
-    {
-      url: `${baseUrl}/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1.0,
-    },
+    { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
+    ...Object.values(pages).map((p) => ({
+      url: `${baseUrl}${p.path}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
   ];
 }
