@@ -34,7 +34,14 @@ export function ProjectGrid() {
                 <span className="flex size-10 items-center justify-center rounded-lg border border-ink-200 text-ink-950">
                   <Icon name={p.icon} className="size-[18px]" />
                 </span>
-                <span className="font-mono text-xs text-ink-500">{p.period}</span>
+                <span className="text-right font-mono text-xs leading-5 text-ink-500">
+                  {/* "Dec 2026 · AWS Amplify hackathon" shows as two lines on the card */}
+                  {p.period.split(' · ').map((part) => (
+                    <span key={part} className="block">
+                      {part}
+                    </span>
+                  ))}
+                </span>
               </div>
 
               <h3 className="display mt-6 text-3xl font-medium text-ink-950">{p.name}</h3>

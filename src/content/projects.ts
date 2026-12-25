@@ -43,7 +43,7 @@ export const projects: Project[] = [
     id: 'sheltertonight',
     name: 'ShelterTonight',
     title: 'Shelter bed finder on AWS Amplify',
-    period: 'Dec 2026',
+    period: 'Dec 2026 · AWS Amplify hackathon',
     summary:
       'Shows free shelter beds you can trust: one manager stands behind each shelter’s count, visitors see how old every count is, and a count nobody has confirmed for 24 hours disappears. Built for the AWS “Amplify Your Ideas” competition (social good); it runs on sample data until real shelters join.',
     bullets: [
