@@ -41,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Data & infrastructure',
     icon: 'database',
-    skills: ['Docker', 'AWS Amplify', 'Redis', 'PostgreSQL', 'Qdrant', 'Composio'],
+    skills: ['Docker', 'AWS Bedrock', 'AWS Amplify', 'Redis', 'PostgreSQL', 'Qdrant', 'Composio'],
   },
   {
     name: 'Tools',

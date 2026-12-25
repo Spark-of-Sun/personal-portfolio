@@ -10,7 +10,7 @@ export const pages = {
     path: '/projects/',
     metaTitle: 'Projects',
     metaDescription:
-      'Cyte, a cited-answer RAG system for legal and medical documents; CPAA, a personal AI agent on WhatsApp; and ShelterTonight, a shelter-bed finder on AWS Amplify.',
+      'Cyte, a cited-answer RAG system for legal and medical documents; CPAA, a WhatsApp assistant that works across email, calendar and 500+ apps; and ShelterTonight, a shelter-bed finder on AWS Amplify.',
     eyebrow: 'Projects',
     title: 'Three products, all live.',
     lead: 'Two LLM products with multi-service Python backends, and a social-good app on AWS Amplify. Each has a frontend and a live site you can try.',
