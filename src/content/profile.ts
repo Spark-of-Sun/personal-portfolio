@@ -11,7 +11,7 @@ export const profile: Profile = {
   heading: 'Full-stack LLM products, built for latency, cost and tokens.',
   headingMuted: 'And a growing interest in the hardware underneath.',
   intro:
-    'I build LLM products end to end: Python and FastAPI services for retrieval, caching and orchestration, and Next.js and TypeScript frontends on top. Two of them are live: Cyte, a cited-answer RAG system for legal and medical documents, and CPAA, a personal AI agent.',
+    'I build LLM products end to end: Python and FastAPI services for retrieval, caching and orchestration, and Next.js and TypeScript frontends on top. Three of them are live: Cyte, a cited-answer RAG system for legal and medical documents; CPAA, a personal AI agent; and ShelterTonight, a shelter-bed finder on AWS Amplify.',
   location: 'Bengaluru, Karnataka, India',
   email: 'contact@ganpatikrsah.site',
   altEmail: 'kumarganpati.jp@gmail.com',
@@ -64,8 +64,8 @@ export const highlights: Highlight[] = [
     icon: 'server',
   },
   {
-    title: 'Two products live',
-    detail: 'onekami.site and cpaa.ganpatikrsah.site',
+    title: 'Three products live',
+    detail: 'Cyte, CPAA and ShelterTonight',
     icon: 'zap',
   },
 ];

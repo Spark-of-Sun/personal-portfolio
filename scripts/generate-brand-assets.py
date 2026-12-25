@@ -52,7 +52,7 @@ OG_TITLE = "Ganpati Kumar Sah"
 OG_SUBTITLE = "Full-stack LLM products in Python, FastAPI and Next.js,"
 OG_SUBTITLE_2 = "built for latency, cost and token efficiency."
 OG_FOOTER_LEFT = "ganpatikrsah.site"
-OG_FOOTER_RIGHT = "Cyte  ·  CPAA"
+OG_FOOTER_RIGHT = "Cyte  ·  CPAA  ·  ShelterTonight"
 
 
 def hex_(rgb):

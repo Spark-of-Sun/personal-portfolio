@@ -5,7 +5,7 @@ import { profile } from './profile';
 export const metadata: SiteMetadata = {
   title: `${profile.name} | Full-Stack AI/ML Engineer`,
   description:
-    'Full-stack AI/ML Engineer building LLM-backed products with Python, FastAPI and Next.js, focused on latency, cost and token efficiency. Builder of Cyte (cited RAG for legal and medical documents) and CPAA (a personal AI agent).',
+    'Full-stack AI/ML Engineer building LLM-backed products with Python, FastAPI and Next.js, focused on latency, cost and token efficiency. Builder of Cyte (cited RAG for legal and medical documents), CPAA (a personal AI agent) and ShelterTonight (a shelter-bed finder on AWS Amplify).',
   siteUrl: 'https://ganpatikrsah.site',
   ogImage: '/og.png',
   keywords: [
@@ -17,6 +17,7 @@ export const metadata: SiteMetadata = {
     'FastAPI',
     'Python',
     'AI Agents',
+    'AWS Amplify',
     'Bengaluru',
   ],
 };

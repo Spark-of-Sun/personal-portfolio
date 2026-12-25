@@ -35,12 +35,13 @@ export const skillGroups: SkillGroup[] = [
       'TensorFlow',
       'Scikit-learn',
       'Next.js',
+      'Astro',
     ],
   },
   {
     name: 'Data & infrastructure',
     icon: 'database',
-    skills: ['Docker', 'Redis', 'PostgreSQL', 'Qdrant', 'Composio'],
+    skills: ['Docker', 'AWS Amplify', 'Redis', 'PostgreSQL', 'Qdrant', 'Composio'],
   },
   {
     name: 'Tools',

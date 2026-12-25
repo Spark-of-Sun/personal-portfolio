@@ -18,7 +18,8 @@ export type IconName =
   | 'zap'
   | 'graduation'
   | 'award'
-  | 'book';
+  | 'book'
+  | 'bed';
 
 export interface Profile {
   name: string;

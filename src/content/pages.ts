@@ -10,10 +10,10 @@ export const pages = {
     path: '/projects/',
     metaTitle: 'Projects',
     metaDescription:
-      'Cyte, a cited-answer RAG system for legal and medical documents, and CPAA, a personal AI agent across WhatsApp, Gmail, Calendar and Slack.',
+      'Cyte, a cited-answer RAG system for legal and medical documents; CPAA, a personal AI agent on WhatsApp; and ShelterTonight, a shelter-bed finder on AWS Amplify.',
     eyebrow: 'Projects',
-    title: 'Two products, both live.',
-    lead: 'Each one is a full-stack product: multi-service Python backends with an LLM in the middle, and a web frontend. Open the live sites to try them.',
+    title: 'Three products, all live.',
+    lead: 'Two LLM products with multi-service Python backends, and a social-good app on AWS Amplify. Each has a frontend and a live site you can try.',
   },
   about: {
     path: '/about/',
@@ -41,7 +41,7 @@ export const sectionCopy = {
   homeProjects: {
     eyebrow: 'Projects',
     title: 'What I’ve built.',
-    lead: 'Two LLM products, both deployed.',
+    lead: 'Two LLM products and a social-good app, all deployed.',
   },
   /** Home: short about block, links to /about/. */
   homeAbout: {

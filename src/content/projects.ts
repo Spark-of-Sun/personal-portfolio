@@ -20,7 +20,7 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'Next.js', 'LLMs', 'Qdrant', 'PostgreSQL'],
     icon: 'scale',
     liveUrl: 'https://onekami.site',
-    repoUrl: '',
+    repoUrl: 'https://github.com/Spark-of-Sun/MLQA-RAG',
   },
   {
     id: 'cpaa',
@@ -36,7 +36,25 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'FastAPI', 'LLMs', 'Composio', 'Redis', 'PostgreSQL'],
     icon: 'bot',
-    liveUrl: 'https://cpaa.ganpatikrsah.site',
-    repoUrl: '',
+    liveUrl: 'https://newcpaa.ganpatikrsah.site',
+    repoUrl: 'https://github.com/Spark-of-Sun/CPAA',
+  },
+  {
+    id: 'sheltertonight',
+    name: 'ShelterTonight',
+    title: 'Shelter bed finder on AWS Amplify',
+    period: 'Dec 2026',
+    summary:
+      'Shows free shelter beds you can trust: one manager stands behind each shelter’s count, visitors see how old every count is, and a count nobody has confirmed for 24 hours disappears. Built for the AWS “Amplify Your Ideas” competition (social good); it runs on sample data until real shelters join.',
+    bullets: [
+      'Built with Astro server rendering on AWS Amplify Gen 3, with Amplify serverless PostgreSQL and Amplify sign-in.',
+      'Enforced one manager per shelter with row level security: bed counts change only through database functions that check the caller, verified by 57 access-rule checks.',
+      'Kept the home page under 5 KB gzipped and working without JavaScript, with English and Spanish, live National Weather Service alerts and no WCAG A/AA violations found by axe-core.',
+      'Added a free read-only JSON API with hashed, revocable API keys and rate limiting.',
+    ],
+    stack: ['Astro', 'TypeScript', 'React', 'AWS Amplify', 'PostgreSQL', 'Leaflet'],
+    icon: 'bed',
+    liveUrl: 'https://sheltertonight.ganpatikrsah.site',
+    repoUrl: 'https://github.com/Spark-of-Sun/ShelterTonight',
   },
 ];

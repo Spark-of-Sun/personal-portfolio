@@ -26,7 +26,7 @@ export function ProjectGrid() {
         }
       />
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal key={p.id} delay={i * 0.06} className="h-full">
             <article className="flex h-full flex-col rounded-xl border border-ink-200 bg-surface p-6 transition-colors hover:border-ink-400 sm:p-8">

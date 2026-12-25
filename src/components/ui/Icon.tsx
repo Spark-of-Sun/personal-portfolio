@@ -1,5 +1,6 @@
 import {
   Award,
+  BedDouble,
   BookOpen,
   Bot,
   Code2,
@@ -37,6 +38,7 @@ const icons: Record<IconName, React.ComponentType<LucideProps>> = {
   graduation: GraduationCap,
   award: Award,
   book: BookOpen,
+  bed: BedDouble,
 };
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
