@@ -1,26 +1,21 @@
 import type { HeadingCopy } from '@/content/types';
-import { Container, Eyebrow } from './primitives';
+import { Container } from './primitives';
 
 /**
- * Top of every inner page (Projects, About, Contact): grid background,
- * eyebrow, serif <h1> and lead. Text comes from `pages` in src/content/pages.ts.
+ * Dark top of every inner page (Projects, About, Contact) with the sun rising
+ * in the corner. Text comes from `pages` in src/content/pages.ts.
  */
 export function PageHeader({ copy }: { copy: HeadingCopy }) {
   return (
-    <section className="site-grid border-b border-ink-200">
-      <Container className="pb-14 pt-14 md:pb-20 md:pt-20">
-        <div className="rise">
-          <Eyebrow>{copy.eyebrow}</Eyebrow>
-        </div>
-        <h1 className="rise d-1 mt-6 max-w-4xl text-balance text-[2.25rem] font-medium leading-[1.08] text-ink-950 sm:text-5xl md:text-[3.5rem]">
-          {copy.title}
-        </h1>
-        {copy.lead && (
-          <p className="rise d-2 mt-6 max-w-2xl text-pretty text-base leading-7 text-ink-600 sm:text-lg sm:leading-8">
-            {copy.lead}
-          </p>
-        )}
+    <div className="on-dark relative isolate overflow-hidden bg-black bg-field text-white">
+      <div
+        aria-hidden="true"
+        className="anim-sunrise sun absolute -bottom-44 right-6 -z-10 size-56 lg:-bottom-52 lg:right-[4%] lg:size-[21rem]"
+      />
+      <Container className="pb-20 pt-14 sm:py-20">
+        <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{copy.title}</h1>
+        {copy.lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">{copy.lead}</p>}
       </Container>
-    </section>
+    </div>
   );
 }

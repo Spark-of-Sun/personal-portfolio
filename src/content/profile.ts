@@ -6,12 +6,10 @@ import type { AboutContent, Highlight, Profile, SocialLink } from './types';
  */
 export const profile: Profile = {
   name: 'Ganpati Kumar Sah',
-  headline: 'Full-Stack AI/ML Engineer | LLMs, Python, Next.js',
-  eyebrow: 'Full-Stack AI/ML Engineer · Bengaluru, India',
-  heading: 'Full-stack LLM products, built for latency, cost and tokens.',
-  headingMuted: 'And a growing interest in the hardware underneath.',
+  role: 'Full-Stack AI/ML Engineer',
+  heading: 'I build LLM products end to end',
   intro:
-    'I build LLM products end to end: Python and FastAPI services for retrieval, caching and orchestration, and Next.js and TypeScript frontends on top. Three of them are live: Cyte, a cited-answer RAG system for legal and medical documents; CPAA, a personal AI agent; and ShelterTonight, a shelter-bed finder on AWS Amplify.',
+    'Python and FastAPI services for retrieval, caching and orchestration, with Next.js and TypeScript frontends on top. I design for latency, cost and token efficiency.',
   location: 'Bengaluru, Karnataka, India',
   email: 'contact@ganpatikrsah.site',
   altEmail: 'kumarganpati.jp@gmail.com',
@@ -46,32 +44,28 @@ export const socials: SocialLink[] = [
   },
 ];
 
-/** The four-up strip under the hero. Keep it to 2–4 items. */
+/** The row of facts under the hero. Keep it to 2–4 items. */
 export const highlights: Highlight[] = [
   {
     title: '200+ page documents',
     detail: 'answered inside a fixed token budget',
-    icon: 'gauge',
   },
   {
     title: 'Citations on every answer',
     detail: 'tied to the source passage and checked',
-    icon: 'shield',
   },
   {
     title: 'Multi-service FastAPI',
     detail: 'with Redis, PostgreSQL and vector search',
-    icon: 'server',
   },
   {
     title: 'Three products live',
     detail: 'Cyte, CPAA and ShelterTonight',
-    icon: 'zap',
   },
 ];
 
 export const about: AboutContent = {
-  statement: 'Most of the work in an LLM product happens around the model.',
+  statement: 'Most of the work in an LLM product happens around the model',
   statementMuted:
     'Retrieval, caching, orchestration, and keeping each request fast and cheap. That is the part I build.',
   paragraphs: [
@@ -80,5 +74,4 @@ export const about: AboutContent = {
     'I am curious about how LLMs run on hardware, not just how to prompt them, and I am exploring inference serving (vLLM, batching, KV caching, quantisation) and GPU fundamentals.',
   ],
   learning: ['vLLM', 'KV caching', 'Quantisation', 'Batching', 'CUDA basics'],
-  learningNote: 'Inference serving and GPU fundamentals.',
 };

@@ -1,69 +1,25 @@
-import { Languages, Mail, MapPin, Phone } from 'lucide-react';
-import { about, profile } from '@/content';
-import { Section } from '@/components/ui/primitives';
-import { Reveal } from '@/components/ui/Reveal';
+import { about, profile, sectionCopy } from '@/content';
+import { SplitSection } from '@/components/ui/primitives';
 
-/**
- * About page: all `about.paragraphs` beside a facts card
- * (location, languages, emails, phone). Content: src/content/profile.ts.
- */
+/** About page: every paragraph of `about.paragraphs`, then location and languages. */
 export function AboutBody() {
   return (
-    <Section label="Summary">
-      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div className="space-y-6">
-          {about.paragraphs.map((p, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <p className="text-pretty text-lg leading-8 text-ink-700">{p}</p>
-            </Reveal>
-          ))}
+    <SplitSection {...sectionCopy.background}>
+      <div className="max-w-prose space-y-5 text-lg leading-relaxed">
+        {about.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+      <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold">Based in</dt>
+          <dd className="mt-1 text-muted-foreground">{profile.location}</dd>
         </div>
-
-        <Reveal delay={0.1}>
-          <dl className="divide-y divide-ink-200 overflow-hidden rounded-xl border border-ink-200 bg-surface text-sm">
-            <Fact icon={MapPin} label="Based in">
-              {profile.location}
-            </Fact>
-            <Fact icon={Languages} label="Languages">
-              {profile.languages.join(', ')}
-            </Fact>
-            <Fact icon={Mail} label="Email">
-              {[profile.email, profile.altEmail].filter(Boolean).map((e) => (
-                <a key={e} href={`mailto:${e}`} className="block underline-offset-4 hover:underline [&+a]:mt-1">
-                  {e}
-                </a>
-              ))}
-            </Fact>
-            {profile.phone && (
-              <Fact icon={Phone} label="Phone">
-                <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="underline-offset-4 hover:underline">
-                  {profile.phone}
-                </a>
-              </Fact>
-            )}
-          </dl>
-        </Reveal>
-      </div>
-    </Section>
-  );
-}
-
-function Fact({
-  icon: I,
-  label,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-start gap-3 p-5">
-      <I className="mt-0.5 size-4 shrink-0 text-ink-400" />
-      <div className="min-w-0">
-        <dt className="font-mono text-[10px] font-medium uppercase tracking-eyebrow text-ink-400">{label}</dt>
-        <dd className="mt-1 break-words text-ink-900">{children}</dd>
-      </div>
-    </div>
+        <div>
+          <dt className="font-semibold">Languages</dt>
+          <dd className="mt-1 text-muted-foreground">{profile.languages.join(', ')}</dd>
+        </div>
+      </dl>
+    </SplitSection>
   );
 }

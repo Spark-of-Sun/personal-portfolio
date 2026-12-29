@@ -7,7 +7,6 @@ import type { TimelineGroup } from './types';
 export const timeline: TimelineGroup[] = [
   {
     name: 'Education',
-    icon: 'graduation',
     items: [
       {
         title: 'B.E. in Computer Science and Engineering (AI & ML)',
@@ -32,7 +31,6 @@ export const timeline: TimelineGroup[] = [
   },
   {
     name: 'Training',
-    icon: 'award',
     items: [
       {
         title: 'Technical Training',

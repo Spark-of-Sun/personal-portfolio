@@ -7,12 +7,10 @@ import type { SkillGroup } from './types';
 export const skillGroups: SkillGroup[] = [
   {
     name: 'Languages',
-    icon: 'code',
     skills: ['Python', 'Java', 'TypeScript', 'C'],
   },
   {
     name: 'AI / ML',
-    icon: 'cpu',
     skills: [
       'LLMs',
       'RAG',
@@ -26,7 +24,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'Frameworks & libraries',
-    icon: 'layers',
     skills: [
       'FastAPI',
       'LangChain',
@@ -40,12 +37,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: 'Data & infrastructure',
-    icon: 'database',
     skills: ['Docker', 'AWS Bedrock', 'AWS Amplify', 'Redis', 'PostgreSQL', 'Qdrant', 'Composio'],
   },
   {
     name: 'Tools',
-    icon: 'wrench',
     skills: ['Linux & Command Line', 'Git', 'GitHub', 'Postman', 'Jupyter Notebook', 'VS Code'],
   },
 ];

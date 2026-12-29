@@ -1,69 +1,81 @@
-import { ArrowRight } from 'lucide-react';
-import { profile, socials } from '@/content';
-import { Container, Eyebrow } from '@/components/ui/primitives';
+import { profile, projects, socials } from '@/content';
+import { Container } from '@/components/ui/primitives';
 import { ButtonLink } from '@/components/ui/Button';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 
+/** Position of each screenshot in the stack, front first. The front one sizes the box. */
+const STACK = [
+  'relative z-30 mt-[17%]',
+  'absolute inset-x-[5%] top-[8.5%] z-20',
+  'absolute inset-x-[10%] top-0 z-10',
+];
+
 /**
- * First screen. Text comes from `profile` (eyebrow, heading, headingMuted,
- * intro, availability, resumeUrl) and icons from `socials`.
+ * First screen: who, what and where to go next, beside the project
+ * screenshots in front of the sun. Text comes from `profile`; the first three
+ * `projects` supply the pictures.
  */
 export function Hero() {
   return (
-    <section id="top" className="site-grid border-b border-ink-200">
-      <Container className="pb-20 pt-16 md:pt-24 lg:pb-28">
-        <div className="max-w-4xl">
-          <div className="rise">
-            <Eyebrow>{profile.eyebrow}</Eyebrow>
-          </div>
-
-          <h1 className="rise d-1 mt-7 text-balance text-[2.5rem] font-medium sm:text-5xl leading-[1.02] text-ink-950 md:text-[4rem] md:leading-[1]">
+    <section className="on-dark relative isolate overflow-hidden bg-black bg-field text-white">
+      <div
+        aria-hidden="true"
+        className="anim-sunrise sun absolute -bottom-40 -right-24 -z-10 size-[26rem] sm:-bottom-44 sm:right-[2%] sm:size-[38rem]"
+      />
+      <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-24">
+        <div>
+          <p className="text-lg font-semibold">
+            {profile.name}
+            <span className="block font-medium text-[#ff8a4a]">{profile.role}</span>
+          </p>
+          <h1 className="mt-6 text-[2.75rem] font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
             {profile.heading}
-            {profile.headingMuted && (
-              <span className="mt-2 block text-[0.62em] leading-[1.1] italic text-ink-400">
-                {profile.headingMuted}
-              </span>
-            )}
           </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90">{profile.intro}</p>
 
-          <p className="rise d-2 mt-7 max-w-xl text-base leading-7 sm:text-lg sm:leading-8 text-ink-600">{profile.intro}</p>
-
-          <div className="rise d-3 mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/projects/">
-              See the projects
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/projects/" variant="highlight" size="lg">
+              View projects
             </ButtonLink>
             {profile.resumeUrl && (
-              <ButtonLink href={profile.resumeUrl} variant="secondary">
-                Download résumé
+              <ButtonLink href={profile.resumeUrl} variant="onDark" size="lg">
+                Résumé
               </ButtonLink>
             )}
           </div>
 
-          <div className="rise d-4 mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-ink-500">
-            {profile.availability && (
-              <span className="inline-flex items-center gap-2">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok-fg/60 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2 rounded-full bg-ok-fg" />
-                </span>
-                {profile.availability}
-              </span>
-            )}
-            <span className="flex items-center gap-1">
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem] text-white/80">
+            {profile.availability && <p>{profile.availability}</p>}
+            <ul className="-ml-2.5 flex sm:ml-0">
               {socials.map((s) => (
-                <a
-                  key={s.href}
-                  href={s.href}
-                  {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  aria-label={s.label}
-                  className="inline-flex size-8 items-center justify-center rounded-md text-ink-600 transition-colors hover:bg-surface-hover hover:text-ink-950"
-                >
-                  <SocialIcon name={s.icon} className="size-4" />
-                </a>
+                <li key={s.href}>
+                  <a
+                    href={s.href}
+                    {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    aria-label={s.label}
+                    className="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-white/15 hover:text-white"
+                  >
+                    <SocialIcon name={s.icon} className="size-[18px]" />
+                  </a>
+                </li>
               ))}
-            </span>
+            </ul>
           </div>
+        </div>
+
+        <div className="relative">
+          {projects.slice(0, STACK.length).map((p, i) => (
+            <a
+              key={p.id}
+              href={`/projects/#${p.id}`}
+              aria-label={`${p.name}: ${p.title}`}
+              style={{ '--from': `${(i + 1) * 28}px` } as React.CSSProperties}
+              className={`anim-settle block overflow-hidden rounded-xl border border-white/20 bg-black shadow-2xl shadow-black/50 ${STACK[i]}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.image.src} alt="" width={1440} height={900} className="block h-auto w-full" />
+            </a>
+          ))}
         </div>
       </Container>
     </section>

@@ -7,96 +7,91 @@ import { navLinks, profile } from '@/content';
 import { Container } from '@/components/ui/primitives';
 import { ButtonLink } from '@/components/ui/Button';
 import { LogoMark } from '@/components/ui/Logo';
+import { cn } from '@/lib/utils';
 import { ThemeToggle } from './ThemeToggle';
+
+const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 
 /**
  * Sticky top bar. Links come from `navLinks` in src/content/site.ts; the
  * current page's link is highlighted. The "Résumé" button is hidden when
  * profile.resumeUrl is empty.
  */
-const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
-
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = norm(usePathname() || '/');
   // '/' only matches the home page itself; other links match their sub-paths too.
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(norm(href)));
 
-  // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
 
+  const links = (className: string) =>
+    navLinks.map((l) => (
+      <a
+        key={l.href}
+        href={l.href}
+        onClick={() => setOpen(false)}
+        aria-current={isActive(l.href) ? 'page' : undefined}
+        className={cn(
+          'rounded-md font-medium transition-colors hover:text-foreground',
+          isActive(l.href) ? 'text-foreground' : 'text-muted-foreground',
+          className,
+        )}
+      >
+        {l.label}
+      </a>
+    ));
+
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200 bg-page/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-6">
-        <a href="/" className="flex items-center gap-2.5 rounded-md" aria-label={`${profile.name}, home`}>
+    <header className="sticky top-0 z-40 border-b bg-background">
+      <Container className="flex h-16 items-center gap-8">
+        <a
+          href="/"
+          className="flex min-w-0 items-center gap-2.5 rounded-md text-base font-bold tracking-tight sm:text-lg"
+          aria-label={`${profile.name}, home`}
+        >
           <LogoMark />
-          <span className="text-[15px] font-semibold tracking-tight text-ink-950">{profile.name}</span>
+          <span className="truncate">{profile.name}</span>
         </a>
 
-        <nav className="hidden items-center lg:flex" aria-label="Main">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? 'page' : undefined}
-              className={
-                'rounded-md px-3 py-2 text-sm transition-colors hover:text-ink-950 ' +
-                (isActive(l.href) ? 'font-medium text-ink-950' : 'text-ink-700')
-              }
-            >
-              {l.label}
-            </a>
-          ))}
+        <nav aria-label="Main" className="hidden gap-6 text-[0.9375rem] md:flex">
+          {links('py-2')}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ThemeToggle />
           {profile.resumeUrl && (
-            <ButtonLink href={profile.resumeUrl} size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href={profile.resumeUrl} className="hidden sm:inline-flex">
               Résumé
             </ButtonLink>
           )}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex size-9 items-center justify-center rounded-md border border-ink-200 text-ink-800 lg:hidden"
-            aria-label="Toggle navigation menu"
+            className="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent md:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
           >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </Container>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-ink-200 bg-page lg:hidden">
-          <Container className="grid gap-1 py-3">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                aria-current={isActive(l.href) ? 'page' : undefined}
-                className={
-                  'rounded-md px-3 py-2.5 text-[15px] hover:bg-surface-hover ' +
-                  (isActive(l.href) ? 'bg-surface-hover font-medium text-ink-950' : 'text-ink-800')
-                }
-              >
-                {l.label}
-              </a>
-            ))}
-            {profile.resumeUrl && (
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md px-3 py-2.5 text-[15px] font-medium text-ink-950 hover:bg-surface-hover sm:hidden"
-              >
-                Résumé
-              </a>
-            )}
-          </Container>
+        <nav id="mobile-nav" aria-label="Main" className="flex flex-col border-t px-5 py-3 sm:px-8 md:hidden">
+          {links('py-3')}
+          {profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md py-3 font-medium text-primary sm:hidden"
+            >
+              Résumé
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </nav>
       )}
     </header>

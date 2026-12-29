@@ -1,28 +1,31 @@
-import { ArrowRight } from 'lucide-react';
-import { about, sectionCopy } from '@/content';
-import { Section, SectionHeader } from '@/components/ui/primitives';
-import { Reveal } from '@/components/ui/Reveal';
+import { about, sectionCopy, skillGroups } from '@/content';
+import { H2, Section, textLink } from '@/components/ui/primitives';
 
-/**
- * Home page: short About block (first paragraph of `about.paragraphs`)
- * with a link to /about/. Heading: sectionCopy.homeAbout.
- */
+/** Home page: short about text beside the skill groups, with a link to /about/. */
 export function AboutTeaser() {
   return (
-    <Section tone="muted">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-        <SectionHeader {...sectionCopy.homeAbout} />
-        <Reveal className="lg:pt-12">
-          <p className="text-pretty text-lg leading-8 text-ink-700">{about.paragraphs[0]}</p>
-          <a
-            href="/about/"
-            className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink-950 underline-offset-4 hover:underline"
-          >
-            More about me, skills and education
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    <Section tone="tint" className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.1fr]">
+      <div>
+        <H2>{sectionCopy.homeAbout.title}</H2>
+        {about.paragraphs.slice(1).map((p) => (
+          <p key={p} className="mt-5 max-w-prose text-lg leading-relaxed text-muted-foreground">
+            {p}
+          </p>
+        ))}
+        <p className="mt-6">
+          <a href="/about/" className={textLink}>
+            More about me
           </a>
-        </Reveal>
+        </p>
       </div>
+      <dl className="divide-y border-y">
+        {skillGroups.map((g) => (
+          <div key={g.name} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[11rem_1fr]">
+            <dt className="font-semibold">{g.name}</dt>
+            <dd className="leading-relaxed text-muted-foreground">{g.skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }

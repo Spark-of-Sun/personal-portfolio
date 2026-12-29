@@ -1,103 +1,65 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Small layout and typography building blocks shared by every section.
+ * Layout and typography building blocks shared by every section.
  * Change spacing or type scale here to restyle the whole site at once.
  */
 
 /** Centred page-width wrapper. */
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn('mx-auto w-full max-w-6xl px-6 lg:px-8', className)}>{children}</div>;
+  return <div className={cn('mx-auto w-full max-w-6xl px-5 sm:px-8', className)}>{children}</div>;
 }
 
-/**
- * Full-width section with a bottom hairline.
- * `tone` picks the background: page (default), muted, surface, or band (dark strip).
- */
+/** Full-width section. `tone`: page (default), tint (soft panel) or band (dark in both themes). */
 export function Section({
   id,
   tone = 'page',
   className,
-  innerClassName,
-  label,
   children,
 }: {
   id?: string;
-  tone?: 'page' | 'muted' | 'surface' | 'band';
+  tone?: 'page' | 'tint' | 'band';
   className?: string;
-  innerClassName?: string;
-  /** Accessible name when the section has no visible heading. */
-  label?: string;
   children: React.ReactNode;
 }) {
-  const tones = {
-    page: '',
-    muted: 'bg-page-muted',
-    surface: 'bg-surface',
-    band: 'bg-band text-on-band dark:border-t dark:border-white/10',
-  };
+  const tones = { page: '', tint: 'bg-tint', band: 'on-dark bg-black bg-field-deep text-white' };
   return (
-    <section id={id} aria-label={label} className={cn('border-b border-ink-200', tones[tone], className)}>
-      <Container className={cn('py-16 sm:py-20 md:py-28', innerClassName)}>{children}</Container>
+    <section id={id} className={tones[tone]}>
+      <Container className={cn('py-16 sm:py-24', className)}>{children}</Container>
     </section>
   );
 }
 
-/** Mono, uppercase label with a brush-red dot. */
-export function Eyebrow({ children, onBand = false }: { children: React.ReactNode; onBand?: boolean }) {
+/** Section heading. */
+export function H2({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <h2 className={cn('text-3xl font-bold tracking-tight sm:text-4xl', className)}>{children}</h2>;
+}
+
+/** Heading on the left, content on the right; stacks on small screens. Used on inner pages. */
+export function SplitSection({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id?: string;
+  title: string;
+  lead?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <p
-      className={cn(
-        'inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-eyebrow',
-        onBand ? 'text-on-band-subtle' : 'text-ink-500',
-      )}
+    <section
+      id={id}
+      className="grid gap-x-12 gap-y-6 border-t py-12 first:border-t-0 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
     >
-      <span className="size-1.5 rounded-full bg-brush" aria-hidden="true" />
-      {children}
-    </p>
+      <div>
+        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+        {lead && <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">{lead}</p>}
+      </div>
+      <div className="min-w-0">{children}</div>
+    </section>
   );
 }
 
-/** Eyebrow + serif H2 + optional lead paragraph, with an optional right-side slot. */
-export function SectionHeader({
-  eyebrow,
-  title,
-  lead,
-  aside,
-  onBand = false,
-}: {
-  eyebrow: string;
-  title: string;
-  lead?: string;
-  aside?: React.ReactNode;
-  onBand?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-3xl">
-        <div className="mb-5">
-          <Eyebrow onBand={onBand}>{eyebrow}</Eyebrow>
-        </div>
-        <h2
-          className={cn(
-            'text-balance text-3xl font-medium leading-tight md:text-[2.75rem] md:leading-[1.08]',
-            onBand ? 'text-on-band' : 'text-ink-950',
-          )}
-        >
-          {title}
-        </h2>
-        {lead && (
-          <p
-            className={cn(
-              'mt-5 max-w-2xl text-pretty text-base leading-7 md:text-lg md:leading-8',
-              onBand ? 'text-on-band-muted' : 'text-ink-600',
-            )}
-          >
-            {lead}
-          </p>
-        )}
-      </div>
-      {aside && <div className="shrink-0">{aside}</div>}
-    </div>
-  );
-}
+/** Inline text link in the accent colour's weight. */
+export const textLink = 'font-semibold underline decoration-1 underline-offset-4 hover:decoration-2';

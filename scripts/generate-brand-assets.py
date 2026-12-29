@@ -2,169 +2,140 @@
 """
 Regenerate the brand assets in /public:
 
-  public/icon.svg      Monogram mark (vector, glyph converted to a path so it
-                       renders identically everywhere, no font needed)
-  public/favicon.ico   16/32/48 px raster of the mark
-  public/apple-icon.png 180 px raster of the mark
-  public/og.png        1200x630 social preview card
+  public/icon.svg       "G" on an orange sun (glyph converted to a path)
+  public/favicon.ico    16/32/48 px raster of the mark
+  public/apple-icon.png 180 px raster of the mark on black
+  public/og.png         1200x630 social preview card
 
-Requirements: Python 3, Pillow, fontTools.
+Requirements: Python 3 and `pip install pillow fonttools brotli`.
 
-Fonts are not committed. Download them once into a folder and pass it in:
+  python3 scripts/generate-brand-assets.py
 
-  mkdir -p /tmp/fonts && cd /tmp/fonts
-  # Source Serif 4 (500, 500 italic), Inter (400, 500, 600), JetBrains Mono (500)
-  # from https://fonts.google.com, saved as:
-  #   serif.ttf serif-italic.ttf inter-400.ttf inter-500.ttf inter-600.ttf mono.ttf
-
-  python3 scripts/generate-brand-assets.py /tmp/fonts
-
-To change the text on the social card, edit OG_* constants below.
-Colours mirror the tokens in src/app/globals.css.
+The font is read from src/app/fonts. The script also prints the "G" path used
+by src/components/ui/Logo.tsx; keep the two in step. To change the text on the
+social card, edit the OG_* constants. Colours mirror src/app/globals.css.
 """
 
-import io
-import sys
+import tempfile
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
+FONT = ROOT / "src/app/fonts/schibsted-grotesk-latin.woff2"
 
-# Palette (light theme tokens)
-PAGE = (251, 250, 247)
-PAGE_MUTED = (244, 241, 235)
-INK_200 = (224, 220, 211)
-INK_400 = (122, 115, 104)
-INK_600 = (77, 72, 66)
-INK_900 = (26, 24, 22)
-INK_950 = (15, 14, 12)
-BRUSH = (170, 28, 26)
+SUN = [(0, (255, 127, 58)), (0.55, (238, 90, 20)), (1, (201, 67, 0))]
+FIELD = [(0, (0, 0, 0)), (0.55, (20, 20, 20)), (1, (42, 35, 32))]
+INK = (21, 10, 4)
 
-MONOGRAM = "G"
-
-OG_EYEBROW = "FULL-STACK AI/ML ENGINEER  ·  BENGALURU, INDIA"
-OG_TITLE = "Ganpati Kumar Sah"
-OG_SUBTITLE = "Full-stack LLM products in Python, FastAPI and Next.js,"
-OG_SUBTITLE_2 = "built for latency, cost and token efficiency."
-OG_FOOTER_LEFT = "ganpatikrsah.site"
-OG_FOOTER_RIGHT = "Cyte  ·  CPAA  ·  ShelterTonight"
+OG_NAME = "Ganpati Kumar Sah"
+OG_ROLE = "Full-Stack AI/ML Engineer"
+OG_LINES = ["LLM products, built end to end", "in Python, FastAPI and Next.js"]
+OG_FOOTER = "ganpatikrsah.site"
 
 
-def hex_(rgb):
-    return "#%02x%02x%02x" % rgb
+def mix(stops, t):
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if t <= b:
+            k = (t - a) / (b - a)
+            return tuple(round(x + (y - x) * k) for x, y in zip(ca, cb))
+    return stops[-1][1]
 
 
-def glyph_path(font_path: Path, char: str, box: float, size: float, cx: float, baseline: float):
-    """Return (svg_path_d, advance_width_px) for `char` scaled to `size` px."""
-    font = TTFont(str(font_path))
-    gs = font.getGlyphSet()
-    name = font.getBestCmap()[ord(char)]
-    upm = font["head"].unitsPerEm
-    scale = size / upm
-    glyph = gs[name]
-    # Measure bounds to centre optically.
-    from fontTools.pens.boundsPen import BoundsPen
-
-    bp = BoundsPen(gs)
-    glyph.draw(bp)
-    xmin, ymin, xmax, ymax = bp.bounds
-    width = (xmax - xmin) * scale
-    dx = cx - width / 2 - xmin * scale
-    pen = SVGPathPen(gs)
-    # Flip Y (font units are y-up, SVG is y-down).
-    tpen = TransformPen(pen, (scale, 0, 0, -scale, dx, baseline))
-    glyph.draw(tpen)
-    return pen.getCommands(), (xmax * scale + dx)
+def sun(d):
+    """Orange disc of diameter `d`, smooth edge."""
+    column = Image.new("RGB", (1, d))
+    for y in range(d):
+        column.putpixel((0, y), mix(SUN, y / d))
+    disc = column.resize((d, d)).convert("RGBA")
+    mask = Image.new("L", (d * 4, d * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, d * 4 - 1, d * 4 - 1), fill=255)
+    disc.putalpha(mask.resize((d, d), Image.LANCZOS))
+    return disc
 
 
-def build_icon_svg(fonts: Path) -> str:
-    d, right_edge = glyph_path(fonts / "serif.ttf", MONOGRAM, 64, 44, 30, 47)
-    dot_x = min(right_edge + 5, 52)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="{hex_(INK_900)}"/>
-  <path d="{d}" fill="{hex_(PAGE)}"/>
-  <circle cx="{dot_x:.1f}" cy="44" r="4" fill="#e5544a"/>
-</svg>
-"""
+def instance(weight, folder):
+    """Static TTF of the site font at `weight`."""
+    path = Path(folder) / f"{weight}.ttf"
+    font = instantiateVariableFont(TTFont(str(FONT)), {"wght": weight})
+    font.flavor = None
+    font.save(str(path))
+    return str(path)
 
 
-def render_mark(fonts: Path, px: int) -> Image.Image:
-    """Raster version of the mark, drawn with Pillow at 4x then downsampled."""
+def g_path(ttf, cap=17.0):
+    """The letter G, `cap` units tall, centred in a 32x32 box."""
+    font = TTFont(ttf)
+    glyphs = font.getGlyphSet()
+    glyph = glyphs[font.getBestCmap()[ord("G")]]
+    bounds = BoundsPen(glyphs)
+    glyph.draw(bounds)
+    x0, y0, x1, y1 = bounds.bounds
+    k = cap / (y1 - y0)
+    pen = SVGPathPen(glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+    glyph.draw(TransformPen(pen, (k, 0, 0, -k, 16 - k * (x0 + x1) / 2, 16 + k * (y0 + y1) / 2)))
+    return pen.getCommands()
+
+
+def mark(px, ttf, background=None, inset=0.0):
     s = px * 4
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(img)
-    dr.rounded_rectangle((0, 0, s - 1, s - 1), radius=int(s * 14 / 64), fill=INK_900)
-    font = ImageFont.truetype(str(fonts / "serif.ttf"), int(s * 44 / 64))
-    bbox = dr.textbbox((0, 0), MONOGRAM, font=font, anchor="ls")
-    w = bbox[2] - bbox[0]
-    x = s * 30 / 64 - w / 2 - bbox[0]
-    dr.text((x, s * 47 / 64), MONOGRAM, font=font, fill=PAGE, anchor="ls")
-    right = x + bbox[2]
-    cx = min(right + s * 5 / 64, s * 52 / 64)
-    r = s * 4 / 64
-    cy = s * 44 / 64
-    dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(229, 84, 74))
+    img = Image.new("RGBA", (s, s), background or (0, 0, 0, 0))
+    d = round(s * (1 - 2 * inset))
+    disc = sun(d)
+    img.alpha_composite(disc, ((s - d) // 2, (s - d) // 2))
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.truetype(ttf, 1000)
+    x0, y0, x1, y1 = font.getbbox("G")
+    font = ImageFont.truetype(ttf, round(1000 * d * 17 / 32 / (y1 - y0)))
+    x0, y0, x1, y1 = font.getbbox("G")
+    draw.text((s / 2 - (x0 + x1) / 2, s / 2 - (y0 + y1) / 2), "G", font=font, fill=INK)
     return img.resize((px, px), Image.LANCZOS)
 
 
-def build_og(fonts: Path) -> Image.Image:
-    W, H = 1200, 630
-    img = Image.new("RGB", (W, H), PAGE)
-    dr = ImageDraw.Draw(img)
+def social_card(bold, medium):
+    w, h = 1200, 630
+    small = Image.new("RGB", (120, 63))
+    for y in range(63):
+        for x in range(120):
+            small.putpixel((x, y), mix(FIELD, (x / 119 * 0.85 + y / 62 * 0.15)))
+    img = small.resize((w, h), Image.BICUBIC).convert("RGBA")
+    img.alpha_composite(sun(620), (700, 220))
 
-    # Faint 64px grid, like the site hero.
-    grid = (236, 233, 226)
-    for x in range(0, W, 64):
-        dr.line((x, 0, x, H), fill=grid, width=1)
-    for y in range(0, H, 64):
-        dr.line((0, y, W, y), fill=grid, width=1)
+    shot = Image.open(PUBLIC / "projects/cyte.webp").convert("RGB").resize((720, 450), Image.LANCZOS)
+    mask = Image.new("L", (1440, 900), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 1439, 899), radius=36, fill=255)
+    img.paste(shot, (740, 130), mask.resize((720, 450), Image.LANCZOS))
 
-    pad = 80
-    mono = ImageFont.truetype(str(fonts / "mono.ttf"), 20)
-    serif = ImageFont.truetype(str(fonts / "serif.ttf"), 92)
-    serif_i = ImageFont.truetype(str(fonts / "serif-italic.ttf"), 40)
-    inter = ImageFont.truetype(str(fonts / "inter-500.ttf"), 24)
-
-    mark = render_mark(fonts, 72)
-    img.paste(mark, (pad, pad), mark)
-
-    y = pad + 130
-    dr.ellipse((pad, y + 6, pad + 10, y + 16), fill=BRUSH)
-    dr.text((pad + 24, y), OG_EYEBROW, font=mono, fill=INK_400)
-
-    dr.text((pad - 4, y + 44), OG_TITLE, font=serif, fill=INK_950)
-    dr.text((pad, y + 168), OG_SUBTITLE, font=serif_i, fill=INK_600)
-    dr.text((pad, y + 220), OG_SUBTITLE_2, font=serif_i, fill=INK_400)
-
-    # Footer rule
-    fy = H - pad - 10
-    dr.line((pad, fy - 24, W - pad, fy - 24), fill=INK_200, width=2)
-    dr.text((pad, fy), OG_FOOTER_LEFT, font=inter, fill=INK_900)
-    tw = dr.textlength(OG_FOOTER_RIGHT, font=inter)
-    dr.text((W - pad - tw, fy), OG_FOOTER_RIGHT, font=inter, fill=INK_400)
-    return img
+    draw = ImageDraw.Draw(img)
+    img.alpha_composite(mark(64, bold), (72, 72))
+    draw.text((70, 196), OG_NAME, font=ImageFont.truetype(bold, 64), fill="white")
+    draw.text((72, 284), OG_ROLE, font=ImageFont.truetype(bold, 34), fill=(255, 138, 74))
+    for i, line in enumerate(OG_LINES):
+        draw.text((72, 358 + i * 42), line, font=ImageFont.truetype(medium, 30), fill=(230, 230, 230))
+    draw.text((72, 530), OG_FOOTER, font=ImageFont.truetype(medium, 26), fill=(190, 190, 190))
+    return img.convert("RGB")
 
 
 def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(1)
-    fonts = Path(sys.argv[1])
-
-    (PUBLIC / "icon.svg").write_text(build_icon_svg(fonts))
-
-    sizes = [16, 32, 48]
-    big = render_mark(fonts, 256)
-    big.save(PUBLIC / "favicon.ico", sizes=[(s, s) for s in sizes])
-
-    render_mark(fonts, 180).save(PUBLIC / "apple-icon.png")
-    build_og(fonts).save(PUBLIC / "og.png", optimize=True)
-    print("Wrote icon.svg, favicon.ico, apple-icon.png, og.png to", PUBLIC)
+    with tempfile.TemporaryDirectory() as tmp:
+        bold, medium = instance(800, tmp), instance(500, tmp)
+        d = g_path(bold)
+        (PUBLIC / "icon.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+            '<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ff7f3a"/>'
+            '<stop offset=".55" stop-color="#ee5a14"/><stop offset="1" stop-color="#c94300"/></linearGradient></defs>'
+            f'<circle cx="16" cy="16" r="16" fill="url(#s)"/><path fill="#150a04" d="{d}"/></svg>\n'
+        )
+        mark(256, bold).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+        mark(180, bold, (10, 10, 10, 255), 0.12).convert("RGB").save(PUBLIC / "apple-icon.png")
+        social_card(bold, medium).save(PUBLIC / "og.png", optimize=True)
+    print("Wrote icon.svg, favicon.ico, apple-icon.png and og.png\nG path:", d)
 
 
 if __name__ == "__main__":

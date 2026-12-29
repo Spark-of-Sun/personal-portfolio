@@ -3,33 +3,12 @@
  * these, so TypeScript will tell you if a required field is missing.
  */
 
-/** Icon names a content entry may reference. See src/components/ui/Icon.tsx. */
-export type IconName =
-  | 'scale'
-  | 'bot'
-  | 'code'
-  | 'cpu'
-  | 'layers'
-  | 'database'
-  | 'wrench'
-  | 'gauge'
-  | 'server'
-  | 'shield'
-  | 'zap'
-  | 'graduation'
-  | 'award'
-  | 'book'
-  | 'bed';
-
 export interface Profile {
   name: string;
-  /** Short role line, shown under the name and in metadata. */
-  headline: string;
-  /** Small mono label above the hero heading. */
-  eyebrow: string;
-  /** Hero heading. `headingMuted` is rendered as a second, lighter italic line. */
+  /** Job title, shown in the hero, footer and metadata. */
+  role: string;
+  /** Hero heading. */
   heading: string;
-  headingMuted?: string;
   /** One paragraph under the hero heading. */
   intro: string;
   location: string;
@@ -55,23 +34,20 @@ export interface SocialLink {
 }
 
 export interface Highlight {
-  /** Bold first line. */
+  /** Large first line. */
   title: string;
   /** Muted second line. */
   detail: string;
-  icon: IconName;
 }
 
 export interface AboutContent {
   /** About page <h1>. `statementMuted` is the lead paragraph under it. */
   statement: string;
   statementMuted?: string;
-  /** About page body. The first paragraph is also shown on Home. */
+  /** About page body. The first two paragraphs are also shown on Home. */
   paragraphs: string[];
-  /** Topics currently being learned, shown as the last cell of Skills. Empty array hides it. */
+  /** Topics currently being learned, shown as the last row of Skills. Empty array hides it. */
   learning: string[];
-  /** One line under the "Currently learning" heading. */
-  learningNote?: string;
 }
 
 export interface Project {
@@ -83,9 +59,14 @@ export interface Project {
   title: string;
   period: string;
   summary: string;
+  /** Your part in a team project. Omit for projects without a team note. */
+  role?: string;
+  /** Heading above the bullets on the Projects page. Defaults to "What I built". */
+  bulletsTitle?: string;
   bullets: string[];
   stack: string[];
-  icon: IconName;
+  /** Screenshot in /public/projects, 1440x900. */
+  image: { src: string; alt: string };
   /** Live deployment. Empty string hides the button. */
   liveUrl: string;
   /** Source code. Empty string hides the button. */
@@ -94,7 +75,6 @@ export interface Project {
 
 export interface SkillGroup {
   name: string;
-  icon: IconName;
   skills: string[];
 }
 
@@ -111,7 +91,6 @@ export interface TimelineItem {
 
 export interface TimelineGroup {
   name: string;
-  icon: IconName;
   items: TimelineItem[];
 }
 
@@ -121,9 +100,8 @@ export interface NavLink {
   href: string;
 }
 
-/** Heading block: mono eyebrow, heading, optional lead paragraph. */
+/** Heading block: heading and optional lead paragraph. */
 export interface HeadingCopy {
-  eyebrow: string;
   title: string;
   lead?: string;
 }

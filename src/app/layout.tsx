@@ -1,19 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { about, metadata as site, profile, projects, socials } from '@/content';
 
-/* Fonts (self-hosted at build time by next/font). Same families as onekami.site. */
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const serif = Source_Serif_4({
-  subsets: ['latin'],
-  variable: '--font-serif',
+/* Schibsted Grotesk, the CPAA typeface. SIL Open Font License: src/app/fonts/OFL.txt */
+const sans = localFont({
+  src: './fonts/schibsted-grotesk-latin.woff2',
+  weight: '400 800',
+  variable: '--font-sans',
   display: 'swap',
-  style: ['normal', 'italic'],
 });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
@@ -30,7 +28,7 @@ export const metadata: Metadata = {
     title: { default: site.title, template: `%s | ${profile.name}` },
     description: site.description,
     siteName: profile.name,
-    images: [{ url: site.ogImage, width: 1200, height: 630, alt: `${profile.name}, ${profile.headline}` }],
+    images: [{ url: site.ogImage, width: 1200, height: 630, alt: `${profile.name}, ${profile.role}` }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -49,8 +47,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfaf7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c0b0a' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 };
 
@@ -58,7 +56,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: 'Full-Stack AI/ML Engineer',
+  jobTitle: profile.role,
   description: site.description,
   url: site.siteUrl,
   email: `mailto:${profile.email}`,
@@ -83,7 +81,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={sans.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -91,7 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm"
         >
           Skip to content
         </a>

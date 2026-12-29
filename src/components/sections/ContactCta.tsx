@@ -1,31 +1,22 @@
-import { ArrowRight } from 'lucide-react';
 import { profile, sectionCopy } from '@/content';
-import { Section, SectionHeader } from '@/components/ui/primitives';
+import { H2, Section } from '@/components/ui/primitives';
+import { ButtonLink } from '@/components/ui/Button';
 
-/**
- * Home page: dark closing strip with a link to /contact/ and a mailto button.
- * Heading: sectionCopy.homeContact.
- */
+/** Home page: dark closing strip. Text: sectionCopy.homeContact. */
 export function ContactCta() {
   return (
-    <Section tone="band">
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <SectionHeader onBand {...sectionCopy.homeContact} />
-        <div className="flex shrink-0 flex-wrap gap-3">
-          <a
-            href="/contact/"
-            className="inline-flex items-center gap-2 rounded-md bg-on-band px-5 py-2.5 text-sm font-medium text-band transition-opacity hover:opacity-90"
-          >
-            Contact details
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-2.5 text-sm font-medium text-on-band transition-colors hover:border-white/50"
-          >
-            Email me
-          </a>
-        </div>
+    <Section tone="band" className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <H2>{sectionCopy.homeContact.title}</H2>
+        <p className="mt-4 text-lg leading-relaxed text-white/85">{sectionCopy.homeContact.lead}</p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href={`mailto:${profile.email}`} variant="highlight" size="lg">
+          Email me
+        </ButtonLink>
+        <ButtonLink href="/contact/" variant="onDark" size="lg">
+          All contact details
+        </ButtonLink>
       </div>
     </Section>
   );

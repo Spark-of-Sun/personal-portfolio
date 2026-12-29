@@ -3,93 +3,131 @@
 @tailwind utilities;
 
 /*
- * Theme tokens (RGB channels so Tailwind opacity modifiers work, e.g. bg-page/90).
- * Light theme on :root, dark theme on .dark. Values follow onekami.site.
+ * Theme tokens, the same values as newcpaa.ganpatikrsah.site, written as RGB
+ * channels so Tailwind opacity modifiers work (e.g. bg-primary/90).
+ * Black and white carry the page; orange marks what matters.
  */
 :root {
   color-scheme: light;
-  --page: 251 250 247;
-  --page-muted: 244 241 235;
-  --surface: 255 255 255;
-  --surface-hover: 246 244 239;
-  --raised: 255 255 255;
-  --inverse: 26 24 22;
-  --inverse-hover: 58 54 49;
-  --on-inverse: 255 255 255;
-  --band: 18 17 15;
-  --on-band: 251 250 247;
-  --on-band-muted: 198 192 181;
-  --on-band-subtle: 148 141 130;
-  --on-band-accent: 240 143 134;
-  --brush: 170 28 26;
-
-  --ink-50: 247 245 240;
-  --ink-100: 239 236 230;
-  --ink-200: 224 220 211;
-  --ink-300: 198 192 181;
-  --ink-400: 122 115 104;
-  --ink-500: 98 92 83;
-  --ink-600: 77 72 66;
-  --ink-700: 58 54 49;
-  --ink-800: 40 37 33;
-  --ink-900: 26 24 22;
-  --ink-950: 15 14 12;
-
-  --brand-50: 250 240 238;
-  --brand-100: 244 222 218;
-  --brand-200: 232 189 182;
-  --brand-500: 170 28 26;
-  --brand-600: 161 27 25;
-  --brand-700: 142 23 20;
-
-  --ok-bg: 236 253 245;
-  --ok-fg: 0 121 86;
-
-  --highlight: 253 224 132 / 0.8;
-  --on-highlight: 15 14 12;
-
-  --grid-line: rgb(26 24 22 / 0.06);
+  --background: 255 255 255;
+  --foreground: 10 10 10;
+  --card: 255 255 255;
+  --card-foreground: 10 10 10;
+  --primary: 199 67 0;
+  --primary-foreground: 255 255 255;
+  --secondary: 240 239 238;
+  --secondary-foreground: 10 10 10;
+  --muted: 246 246 246;
+  --muted-foreground: 86 86 86;
+  --accent: 237 237 237;
+  --accent-foreground: 10 10 10;
+  --border: 224 224 224;
+  --input: 189 189 189;
+  --ring: 199 67 0;
+  --attention: 255 234 219;
+  --attention-foreground: 122 43 0;
+  --attention-border: 240 100 30;
+  --highlight: 240 100 30;
+  --highlight-foreground: 21 10 4;
+  --tint: 250 246 243;
 }
 
 .dark {
   color-scheme: dark;
-  --page: 12 11 10;
-  --page-muted: 18 17 15;
-  --surface: 23 21 19;
-  --surface-hover: 33 31 28;
-  --raised: 31 29 26;
-  --inverse: 241 238 232;
-  --inverse-hover: 224 220 211;
-  --on-inverse: 15 14 12;
-  --band: 22 20 18;
-  --brush: 229 84 74;
+  --background: 10 10 10;
+  --foreground: 242 242 242;
+  --card: 22 22 22;
+  --card-foreground: 242 242 242;
+  --primary: 255 138 74;
+  --primary-foreground: 21 10 4;
+  --secondary: 38 38 38;
+  --secondary-foreground: 242 242 242;
+  --muted: 18 18 18;
+  --muted-foreground: 168 168 168;
+  --accent: 38 38 38;
+  --accent-foreground: 242 242 242;
+  --border: 44 44 44;
+  --input: 74 74 74;
+  --ring: 255 138 74;
+  --attention: 61 31 14;
+  --attention-foreground: 255 199 163;
+  --attention-border: 185 80 29;
+  --highlight: 240 100 30;
+  --highlight-foreground: 21 10 4;
+  --tint: 17 17 17;
+}
 
-  --ink-50: 14 13 12;
-  --ink-100: 26 24 22;
-  --ink-200: 42 39 36;
-  --ink-300: 61 57 53;
-  --ink-400: 140 133 122;
-  --ink-500: 163 156 145;
-  --ink-600: 186 180 170;
-  --ink-700: 209 204 195;
-  --ink-800: 230 226 219;
-  --ink-900: 241 238 232;
-  --ink-950: 251 250 247;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-synthesis: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: rgb(var(--primary));
+    color: rgb(var(--primary-foreground));
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+  /* The dark bands look the same in both themes, so they need one ring colour */
+  .on-dark :focus-visible {
+    outline-color: #ff8a4a;
+  }
+}
 
-  --brand-50: 34 17 16;
-  --brand-100: 46 21 19;
-  --brand-200: 74 28 24;
-  --brand-500: 229 84 74;
-  --brand-600: 184 33 30;
-  --brand-700: 245 154 144;
+/* Gradients, as on the CPAA site */
+@layer utilities {
+  .bg-field {
+    background-image: linear-gradient(120deg, #000 0%, #141414 55%, #2a2320 100%);
+  }
+  .bg-field-deep {
+    background-image: linear-gradient(160deg, #262220 0%, #0d0d0d 55%, #000 100%);
+  }
+  .sun {
+    border-radius: 9999px;
+    background-image: linear-gradient(180deg, #ff7f3a 0%, #ee5a14 55%, #c94300 100%);
+  }
+  .fill-sun {
+    background-image: linear-gradient(180deg, #cc4704, #b23a00);
+  }
+  .dark .fill-sun {
+    background-image: linear-gradient(180deg, #ff9c63, #f27430);
+  }
+  .fill-glow {
+    background-image: linear-gradient(180deg, #ff8b4d, #ee6420);
+  }
 
-  --ok-bg: 13 36 30;
-  --ok-fg: 110 231 183;
+  /* Only position is animated, never opacity: content shows even if an animation never runs. */
+  .anim-sunrise {
+    animation: sunrise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .anim-settle {
+    animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
 
-  --highlight: 250 204 21 / 0.24;
-  --on-highlight: 255 246 209;
-
-  --grid-line: rgb(255 255 255 / 0.05);
+@keyframes sunrise {
+  from {
+    transform: translateY(38%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(var(--from, 24px));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -98,67 +136,11 @@
   }
 }
 
-@layer base {
-  body {
-    @apply bg-page text-ink-900 antialiased;
-    text-rendering: optimizeLegibility;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
-
-  h1,
-  h2,
-  .display {
-    @apply font-serif;
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
-  }
-
-  ::selection {
-    background: rgb(var(--highlight));
-    color: rgb(var(--on-highlight));
-  }
-
-  section[id] {
-    scroll-margin-top: 4.5rem;
-  }
-}
-
-@layer components {
-  /* 64px hairline grid used behind the hero, as on onekami.site */
-  .site-grid {
-    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-position: -1px -1px;
-    background-size: 64px 64px;
-  }
-}
-
-@layer utilities {
-  /* Staggered entrance for above-the-fold content: add `rise d-1` … `rise d-5`. */
-  .rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--d, 0s);
-  }
-  .d-1 { --d: 90ms; }
-  .d-2 { --d: 180ms; }
-  .d-3 { --d: 270ms; }
-  .d-4 { --d: 360ms; }
-  .d-5 { --d: 450ms; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .rise {
-      animation: none;
-    }
-  }
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--ink-300));
-  border-radius: 4px;
 }

@@ -1,30 +1,43 @@
 import { cn } from '@/lib/utils';
 
 /**
- * Link styled as a button.
- *  - variant 'primary'  solid ink (inverts in dark mode)
- *  - variant 'secondary' outlined surface
- *  - variant 'ghost'     text link with underline on hover
+ * Link styled as a button, same look as the CPAA site.
+ *  - 'primary'   orange, for page backgrounds
+ *  - 'outline'   bordered, for page backgrounds
+ *  - 'highlight' bright orange, for the dark bands
+ *  - 'onDark'    white outline, for the dark bands
  * External links (http…) open in a new tab automatically.
  */
-type Variant = 'primary' | 'secondary' | 'ghost';
-type Size = 'sm' | 'md';
+type Variant = 'primary' | 'outline' | 'highlight' | 'onDark';
+type Size = 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-inverse text-on-inverse hover:bg-inverse-hover',
-  secondary: 'border border-ink-300 bg-surface text-ink-900 hover:border-ink-950',
-  ghost: 'text-ink-950 underline-offset-4 hover:underline',
+  primary: 'bg-primary fill-sun text-primary-foreground hover:brightness-110 dark:hover:brightness-95',
+  outline: 'border border-input bg-card text-foreground hover:bg-accent',
+  highlight: 'bg-highlight fill-glow text-highlight-foreground hover:brightness-105',
+  onDark: 'border border-white/50 text-white hover:bg-white/15',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3.5 py-2 text-[13px]',
-  md: 'px-5 py-2.5 text-sm',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-11 px-5 text-base',
 };
+
+/** Shared classes, for <button> elements that should match ButtonLink. */
+export function buttonClass(variant: Variant = 'primary', size: Size = 'md', className?: string) {
+  return cn(
+    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold',
+    'transition-[color,background-color,border-color,filter,transform] duration-150 active:scale-[0.97]',
+    variants[variant],
+    sizes[size],
+    className,
+  );
+}
 
 export function ButtonLink({
   href,
-  variant = 'primary',
-  size = 'md',
+  variant,
+  size,
   className,
   children,
   ...rest
@@ -40,13 +53,7 @@ export function ButtonLink({
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={cn(
-        'group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-page',
-        variant !== 'ghost' && sizes[size],
-        variants[variant],
-        className,
-      )}
+      className={buttonClass(variant, size, className)}
       {...rest}
     >
       {children}
