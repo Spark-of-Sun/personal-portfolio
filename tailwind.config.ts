@@ -3,7 +3,7 @@ import type { Config } from 'tailwindcss';
 /**
  * Colours are CSS variables (RGB channels) defined in src/app/globals.css for
  * the light and the dark theme. Change a colour there, not here. Names and
- * values match newcpaa.ganpatikrsah.site.
+ * values match cpaa.ganpatikrsah.site.
  */
 const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 const pair = (name: string) => ({ DEFAULT: token(name), foreground: token(`${name}-foreground`) });

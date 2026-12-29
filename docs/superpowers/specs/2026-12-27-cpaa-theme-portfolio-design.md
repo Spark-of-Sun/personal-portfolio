@@ -1,6 +1,6 @@
 # Portfolio redesign in the CPAA theme
 
-**Intent.** Give ganpatikrsah.site the look of newcpaa.ganpatikrsah.site while reading as a professional engineer's portfolio. Presumed audience: recruiters for full-stack AI/ML roles.
+**Intent.** Give ganpatikrsah.site the look of cpaa.ganpatikrsah.site while reading as a professional engineer's portfolio. Presumed audience: recruiters for full-stack AI/ML roles.
 
 **Goals**
 - CPAA's font (Schibsted Grotesk), colours, buttons, sun motif, light and dark modes.

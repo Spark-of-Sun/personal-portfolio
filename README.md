@@ -4,7 +4,7 @@ Source for [ganpatikrsah.site](https://ganpatikrsah.site): the portfolio of Ganp
 
 Static multi-page Next.js 14 site (App Router, `output: 'export'`), TypeScript, Tailwind CSS 3. Hosted on Cloudflare Pages; every push to `main` deploys.
 
-The visual theme matches [newcpaa.ganpatikrsah.site](https://newcpaa.ganpatikrsah.site): black and white with one orange accent, the rising sun, and Schibsted Grotesk throughout, with a light and a dark mode.
+The visual theme matches [cpaa.ganpatikrsah.site](https://cpaa.ganpatikrsah.site): black and white with one orange accent, the rising sun, and Schibsted Grotesk throughout, with a light and a dark mode.
 
 ```bash
 npm ci

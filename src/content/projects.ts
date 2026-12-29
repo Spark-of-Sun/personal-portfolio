@@ -32,7 +32,7 @@ export const projects: Project[] = [
     period: 'Dec 2025 – Present',
     summary:
       'Kai, a personal assistant on WhatsApp. You write in plain language and it works with your email, calendar, chat and hundreds of other apps, keeps your tasks, alerts you when something urgent arrives, and asks before it sends anything.',
-    // Team and role as credited on newcpaa.ganpatikrsah.site/about
+    // Team and role as credited on cpaa.ganpatikrsah.site/about
     role: 'One of a team of four engineers. I worked on the backend architecture and the agent loop.',
     bulletsTitle: 'What the team built',
     bullets: [
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       src: '/projects/cpaa.webp',
       alt: 'CPAA home page, with a sample WhatsApp chat where Kai waits for a yes before sending an email',
     },
-    liveUrl: 'https://newcpaa.ganpatikrsah.site',
+    liveUrl: 'https://cpaa.ganpatikrsah.site',
     repoUrl: 'https://github.com/Spark-of-Sun/CPAA/tree/alpha',
   },
   {

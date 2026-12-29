@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * Theme tokens, the same values as newcpaa.ganpatikrsah.site, written as RGB
+ * Theme tokens, the same values as cpaa.ganpatikrsah.site, written as RGB
  * channels so Tailwind opacity modifiers work (e.g. bg-primary/90).
  * Black and white carry the page; orange marks what matters.
  */
