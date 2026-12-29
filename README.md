@@ -106,7 +106,7 @@ Rule of thumb: **content changes go in `src/content/`, layout changes go in `src
 | `altEmail` | Contact (second, same format with its own buttons) | `''` hides it |
 | `phone` | Contact, JSON-LD | `''` hides it everywhere |
 | `availability` | "Open to…" line on Home | `''` hides it |
-| `resumeUrl` | Navbar and Home résumé buttons | URL or `/Ganpati_Kumar_Sah_Resume.pdf`; `''` hides both |
+| `resumeUrl` | Navbar and Home résumé buttons | File in `public/`, downloaded on click; `''` hides both |
 
 `socials` — `{ label, href, display, icon }` entries. Shown as icons on Home, rows on Contact (all except `mail`) and a footer column. `icon`: `github | linkedin | mail | phone | globe`.
 

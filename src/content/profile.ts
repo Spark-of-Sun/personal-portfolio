@@ -16,7 +16,7 @@ export const profile: Profile = {
   phone: '+91 7479965766',
   availability: 'Open to full-stack AI/ML roles',
   languages: ['English', 'Hindi', 'Nepali'],
-  resumeUrl: 'https://drive.google.com/file/d/1bwWUAqQLLg2d7mzfP8dYDv484sApT0hJ/view?usp=sharing',
+  resumeUrl: '/Ganpati_Kumar_Sah_Resume.pdf',
 };
 
 /**

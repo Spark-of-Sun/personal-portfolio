@@ -21,7 +21,7 @@ export interface Profile {
   /** Shown as "Open to …" badge in the hero. Leave empty to hide. */
   availability: string;
   languages: string[];
-  /** Résumé link. A path under /public (e.g. '/resume.pdf') or a full URL. Empty hides the button. */
+  /** Résumé file under /public (e.g. '/resume.pdf'), downloaded on click. Empty hides the button. */
   resumeUrl: string;
 }
 

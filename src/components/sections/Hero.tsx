@@ -38,7 +38,7 @@ export function Hero() {
               View projects
             </ButtonLink>
             {profile.resumeUrl && (
-              <ButtonLink href={profile.resumeUrl} variant="onDark" size="lg">
+              <ButtonLink href={profile.resumeUrl} download variant="onDark" size="lg">
                 Résumé
               </ButtonLink>
             )}

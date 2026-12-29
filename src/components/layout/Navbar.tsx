@@ -61,7 +61,7 @@ export function Navbar() {
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ThemeToggle />
           {profile.resumeUrl && (
-            <ButtonLink href={profile.resumeUrl} className="hidden sm:inline-flex">
+            <ButtonLink href={profile.resumeUrl} download className="hidden sm:inline-flex">
               Résumé
             </ButtonLink>
           )}
@@ -84,12 +84,10 @@ export function Navbar() {
           {profile.resumeUrl && (
             <a
               href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
               className="rounded-md py-3 font-medium text-primary sm:hidden"
             >
               Résumé
-              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
         </nav>
